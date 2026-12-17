@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#bg3)"/>
+  <text x="600" y="38" fill="#f8fafc" font-size="22" font-weight="700" text-anchor="middle">HexTileGame — System Architecture &amp; 6-Bit Rotational Bitmask Compression</text>
+  <text x="600" y="60" fill="#94a3b8" font-size="13" text-anchor="middle">Verified Across 13 Unity 6 C# Scripts (Commit 28e3a49) • Unified Algorithm for Coasts, Rivers, 14 Road Shapes &amp; Walls</text>
+
+  <!-- Left Panel: 4-Pass Procedural Pipeline + Architecture -->
+  <rect x="30" y="88" width="600" height="500" rx="14" fill="#111c33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="330" y="118" fill="#38bdf8" font-size="16" font-weight="700" text-anchor="middle">A. Four-Layer Unity 6 C# Architecture</text>
+
+  <!-- Layer 1 -->
+  <rect x="52" y="136" width="556" height="92" rx="10" fill="#172554" stroke="#60a5fa"/>
+  <text x="68" y="160" fill="#93c5fd" font-size="14" font-weight="700">1. Procedural World Generation (HexMapGenerator.cs + Editor)</text>
+  <text x="68" y="182" fill="#e2e8f0" font-size="12.5">Pass 1: 2D Perlin Elevation (1..3) + Mountains   |   Pass 2: Sea-Level Coast Flags</text>
+  <text x="68" y="202" fill="#e2e8f0" font-size="12.5">Pass 3: Downhill Momentum Rivers + Pit Lakes   |   Pass 4: Filler Pillars + 6-Bit Spawning</text>
+  <text x="68" y="220" fill="#7dd3fc" font-size="11.5">Output: Dictionary&lt;Vector3Int, CellData&gt; + TileData hierarchy (20×20 Pointy-Top Hex Grid)</text>
+
+  <!-- Layer 2 -->
+  <rect x="52" y="246" width="556" height="96" rx="10" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="68" y="270" fill="#c4b5fd" font-size="14" font-weight="700">2. Interactive Construction &amp; Auto-Tiling (HexBuilder.cs + TileData.cs)</text>
+  <text x="68" y="292" fill="#e2e8f0" font-size="12.5">• Raycast (groundLayer) + Grid.WorldToCell + EventSystem UI click guard</text>
+  <text x="68" y="312" fill="#e2e8f0" font-size="12.5">• 14 Canonical Road Topologies (auto-hides grass) + Wall Default / Inside / Gate cycle</text>
+  <text x="68" y="331" fill="#fca5a5" font-size="11.5">Audit Findings → M1 Fixes: Wire Field↔Farm adjacency (L229); null-safe Bulldoze (L262)</text>
+
+  <!-- Layer 3 -->
+  <rect x="52" y="360" width="556" height="96" rx="10" fill="#064e3b" stroke="#34d399"/>
+  <text x="68" y="384" fill="#6ee7b7" font-size="14" font-weight="700">3. Hub-and-Spoke Economy &amp; UI (Farm, Field, Resource, Food, TabMenu)</text>
+  <text x="68" y="406" fill="#e2e8f0" font-size="12.5">• Field growth timer → Farm harvests → Resource.AddAmount() → UnityEvent</text>
+  <text x="68" y="426" fill="#e2e8f0" font-size="12.5">• ResourceAmountText.cs updates TMP HUD without Update() polling</text>
+  <text x="68" y="445" fill="#a7f3d0" font-size="11.5">• TabMenu.cs (ToggleGroup + CanvasGroup) + FarmHouseAnimation.cs windmill feedback</text>
+
+  <!-- Layer 4 (ENT 4501 LVP Bridge) -->
+  <rect x="52" y="474" width="556" height="96" rx="10" fill="#33260f" stroke="#fbbf24" stroke-dasharray="6,4" stroke-width="2"/>
+  <text x="68" y="498" fill="#fde68a" font-size="14" font-weight="700">4. Planned ENT 4501 LVP Extensions (Milestones 1–4)</text>
+  <text x="68" y="520" fill="#fef3c7" font-size="12.5">• Shared HexGridMath (Offset + Cube) + Seeded Maps + Strip Filler Colliders</text>
+  <text x="68" y="540" fill="#fef3c7" font-size="12.5">• BuildingDefinition ScriptableObjects + ResourceManager Cost Deduction</text>
+  <text x="68" y="558" fill="#fef3c7" font-size="12.5">• RTS CameraController + Green/Red Hex_Preview + 4-Season Winter Survival Loop</text>
+
+  <!-- Right Panel: 6-Bit Rotational Bitmask Diagram -->
+  <rect x="655" y="88" width="515" height="500" rx="14" fill="#111c33" stroke="#34d399" stroke-width="2"/>
+  <text x="912" y="118" fill="#34d399" font-size="16" font-weight="700" text-anchor="middle">B. 6-Bit Rotational Bitmask Compression</text>
+  <text x="912" y="138" fill="#94a3b8" font-size="12" text-anchor="middle">Collapses 64 Possible Neighbor States → 13–14 Canonical 3D Prefabs</text>
+
+  <!-- Pointy-Top Hex Diagram with 6 Neighbor Bits -->
+  <g transform="translate(912, 275)">
+    <!-- Center Hex -->
+    <polygon points="0,-64 55,-32 55,32 0,64 -55,32 -55,-32" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
+    <text x="0" y="-6" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Center</text>
+    <text x="0" y="14" fill="#dbeafe" font-size="12" text-anchor="middle">Vector3Int</text>
+
+    <!-- 6 Neighbor Direction Badges (Clockwise 60 deg steps) -->
+    <!-- Bit 0: E (1) -->
+    <circle cx="96" cy="0" r="24" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+    <text x="96" y="-2" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">Bit 0</text>
+    <text x="96" y="13" fill="#a7f3d0" font-size="11" text-anchor="middle">+1 (E)</text>
+
+    <!-- Bit 1: SE (2) -->
+    <circle cx="48" cy="84" r="24" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <text x="48" y="82" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle">Bit 1</text>
+    <text x="48" y="97" fill="#94a3b8" font-size="11" text-anchor="middle">+2 (SE)</text>
+
+    <!-- Bit 2: SW (4) -->
+    <circle cx="-48" cy="84" r="24" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+    <text x="-48" y="82" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">Bit 2</text>
+    <text x="-48" y="97" fill="#a7f3d0" font-size="11" text-anchor="middle">+4 (SW)</text>
+
+    <!-- Bit 3: W (8) -->
+    <circle cx="-96" cy="0" r="24" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <text x="-96" y="-2" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle">Bit 3</text>
+    <text x="-96" y="13" fill="#94a3b8" font-size="11" text-anchor="middle">+8 (W)</text>
+
+    <!-- Bit 4: NW (16) -->
+    <circle cx="-48" cy="-84" r="24" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+    <text x="-48" y="-86" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">Bit 4</text>
+    <text x="-48" y="-71" fill="#a7f3d0" font-size="11" text-anchor="middle">+16 (NW)</text>
+
+    <!-- Bit 5: NE (32) -->
+    <circle cx="48" cy="-84" r="24" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <text x="48" y="-86" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle">Bit 5</text>
+    <text x="48" y="-71" fill="#94a3b8" font-size="11" text-anchor="middle">+32 (NE)</text>
+
+    <!-- Active Y-junction example lines (Bits 0, 2, 4 -> mask 21) -->
+    <line x1="0" y1="0" x2="70" y2="0" stroke="#34d399" stroke-width="4" opacity="0.65"/>
+    <line x1="0" y1="0" x2="-35" y2="62" stroke="#34d399" stroke-width="4" opacity="0.65"/>
+    <line x1="0" y1="0" x2="-35" y2="-62" stroke="#34d399" stroke-width="4" opacity="0.65"/>
+  </g>
+
+  <!-- Formula & Compression Summary Box -->
+  <rect x="680" y="405" width="465" height="165" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="698" y="430" fill="#38bdf8" font-size="13.5" font-weight="700">Clockwise 6-Step Rotation Loop (C#):</text>
+  <text x="698" y="452" fill="#e2e8f0" font-size="12" font-family="Consolas, monospace">int firstBit = currentMask &amp; 1;</text>
+  <text x="698" y="470" fill="#e2e8f0" font-size="12" font-family="Consolas, monospace">currentMask = (currentMask &gt;&gt; 1) | (firstBit &lt;&lt; 5);</text>
+  <text x="698" y="488" fill="#e2e8f0" font-size="12" font-family="Consolas, monospace">rotationY = (step * 60f) + prefab.yRotationOffset;</text>
+
+  <line x1="698" y1="502" x2="1125" y2="502" stroke="#334155"/>
+  <text x="698" y="523" fill="#a7f3d0" font-size="12.5" font-weight="600">Reused Across 4 Subsystems (2⁶ = 64 States):</text>
+  <text x="698" y="543" fill="#cbd5e1" font-size="12">• Coasts: 5 canonical shapes   • Rivers: 13 canonical shapes</text>
+  <text x="698" y="560" fill="#cbd5e1" font-size="12">• Roads: 14 canonical shapes  • Walls: 4 shapes × 3 Variants</text>
+</svg>

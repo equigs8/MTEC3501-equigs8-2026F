@@ -1,19 +1,49 @@
-# macOS
+# OS & Editor files
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# Windows
 Thumbs.db
 desktop.ini
-ehthumbs.db
-
-# Editor / IDE
-.vscode/*
-!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.vscode/
 .idea/
 
-# Temp / backup files
+# Logs & temporary files
+*.log
 *.tmp
 *.bak
-*~
+
+# Unity (if local prototype files or test scenes are added)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+
+# Large media exports (keep large videos in external storage and link from README)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.psd
+*.blend1

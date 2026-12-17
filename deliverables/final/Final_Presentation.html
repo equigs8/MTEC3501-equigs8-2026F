@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HexTileGame — MTEC 3501 Final Presentation (Ethan Quigley)</title>
+<style>
+  :root {
+    --bg: #11161d;
+    --surface: #18212c;
+    --surface-2: #1f2b38;
+    --border: #2e3e50;
+    --text: #eef2f6;
+    --muted: #9fb0c3;
+    --gold: #e6b85c;
+    --gold-dim: rgba(230, 184, 92, 0.16);
+    --green: #58c98a;
+    --green-dim: rgba(88, 201, 138, 0.15);
+    --blue: #5ea8f5;
+    --blue-dim: rgba(94, 168, 245, 0.15);
+    --red: #f06e6e;
+    --red-dim: rgba(240, 110, 110, 0.15);
+    --amber: #f2a65a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: #0b0f14;
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .deck {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 28px 12px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1220px;
+    height: 100%;
+    max-height: 700px;
+    background: linear-gradient(155deg, var(--surface) 0%, var(--bg) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 46px 30px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active { display: flex; }
+
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--green), var(--blue));
+  }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  h1 { font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 30px; line-height: 1.18; font-weight: 750; letter-spacing: -0.3px; }
+  h3 { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+
+  .time-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .content { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card {
+    background: rgba(31, 43, 56, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .card.gold { border-color: rgba(230,184,92,0.5); background: var(--gold-dim); }
+  .card.green { border-color: rgba(88,201,138,0.45); background: var(--green-dim); }
+  .card.blue { border-color: rgba(94,168,245,0.45); background: var(--blue-dim); }
+  .card.red { border-color: rgba(240,110,110,0.45); background: var(--red-dim); }
+
+  p { font-size: 15px; line-height: 1.5; color: var(--text); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13.5px; line-height: 1.45; }
+
+  ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  li { font-size: 14px; line-height: 1.42; color: var(--text); }
+  li strong { color: #ffffff; }
+
+  code {
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: 12.5px;
+    background: rgba(0,0,0,0.35);
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: var(--gold);
+  }
+
+  a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+  .tag.poc { background: var(--green-dim); color: var(--green); border: 1px solid rgba(88,201,138,0.4); }
+  .tag.lvp { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(94,168,245,0.4); }
+  .tag.nsv { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(230,184,92,0.4); }
+  .tag.warn { background: var(--red-dim); color: var(--red); border: 1px solid rgba(240,110,110,0.4); }
+
+  .callout {
+    border-left: 4px solid var(--gold);
+    background: rgba(230, 184, 92, 0.09);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 15.5px;
+    line-height: 1.48;
+  }
+
+  .hero-wrap {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .link-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { color: var(--gold); font-weight: 700; background: rgba(0,0,0,0.22); }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(46, 62, 80, 0.7);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 8px 20px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .controls button {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .controls button:hover { border-color: var(--gold); color: var(--gold); }
+  .progress {
+    width: 220px;
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--green));
+    width: 14%;
+    transition: width 0.25s ease;
+  }
+
+  @media print {
+    body { height: auto; overflow: visible; background: #fff; color: #111; }
+    .controls { display: none; }
+    .deck { display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      height: 7.2in;
+      max-height: none;
+      max-width: none;
+      margin-bottom: 12px;
+      box-shadow: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" data-title="Project & Presenter">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">MTEC 3501 — Culmination Project Development • Fall 2026</div>
+      </div>
+      <div class="time-badge">Slide 1 / 7 • 0:30</div>
+    </div>
+
+    <div class="content">
+      <div class="hero-wrap">
+        <div>
+          <div class="tag poc">Proof of Concept Presentation</div>
+          <h1>HexTileGame</h1>
+          <p style="font-size:20px; color:var(--gold); margin-top:8px; font-weight:600;">
+            Open-Map 3D Hex-Grid City Builder &amp; Survival Strategy Game
+          </p>
+          <p style="margin-top:14px; color:var(--muted); font-size:15.5px;">
+            <strong>Presenter:</strong> Ethan Quigley (<code>equigs8</code>)<br/>
+            <strong>Format:</strong> Single-Player 3D Desktop Strategy Game • Unity 6 (<code>6000.4.6f1</code>, URP) &amp; C#<br/>
+            <strong>Department:</strong> Entertainment Technology, NYC College of Technology (City Tech)
+          </p>
+          <div class="link-box">
+            <div><strong>Project &amp; Docs Repo:</strong> <a href="https://github.com/equigs8/MTEC3501-equigs8-2026F" target="_blank">github.com/equigs8/MTEC3501-equigs8-2026F</a></div>
+            <div><strong>Unity 6 PoC Repo:</strong> <a href="https://github.com/equigs8/HexTileGame" target="_blank">github.com/equigs8/HexTileGame</a></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <!-- Stylized Hex Cluster SVG -->
+          <svg viewBox="0 0 260 250" width="250" height="240" aria-label="Hexagonal Settlement Emblem">
+            <defs>
+              <linearGradient id="hexGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e6b85c"/>
+                <stop offset="100%" stop-color="#a87928"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#2e3e50" stroke-width="2.5">
+              <polygon points="130,30 172,54 172,102 130,126 88,102 88,54" fill="#23483b"/>
+              <polygon points="172,102 214,126 214,174 172,198 130,174 130,126" fill="#1e3c5a"/>
+              <polygon points="88,102 130,126 130,174 88,198 46,174 46,126" fill="#3a4c36"/>
+              <polygon points="130,78 172,102 172,150 130,174 88,150 88,102" fill="url(#hexGold)" stroke="#fff3d1" stroke-width="3"/>
+            </g>
+            <text x="130" y="131" text-anchor="middle" fill="#11161d" font-size="14" font-weight="800">HUB</text>
+            <text x="130" y="81" text-anchor="middle" fill="#b8e6cc" font-size="11" font-weight="700">FIELD</text>
+            <text x="172" y="155" text-anchor="middle" fill="#a8d1ff" font-size="11" font-weight="700">RIVER</text>
+            <text x="88" y="155" text-anchor="middle" fill="#d9e8c5" font-size="11" font-weight="700">ROAD</text>
+            <text x="130" y="232" text-anchor="middle" fill="#9fb0c3" font-size="11">Hub-and-Spoke Spatial Strategy</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Ethan Quigley • MTEC 3501 Final Presentation</span>
+      <span>Use ← / → Arrow Keys to Navigate</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-title="Project & Scope">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">01 • Concept &amp; Scope Ladder</div>
+        <h2>Project Overview &amp; Three-Tier Scope</h2>
+      </div>
+      <div class="time-badge">Slide 2 / 7 • 1:00</div>
+    </div>
+
+    <div class="content">
+      <div class="callout">
+        <strong>One-Sentence Concept:</strong> A 3D hexagonal-grid city builder and survival strategy game in Unity 6 where players shape a procedurally generated medieval landscape using <strong>Hub-and-Spoke adjacency</strong>, auto-connecting roads, and fortifications to sustain a growing settlement.
+      </div>
+
+      <div class="grid-3">
+        <div class="card green">
+          <div class="tag poc">MTEC 3501 • PoC (Today)</div>
+          <h3 style="color:var(--green);">Technical Proof of Concept</h3>
+          <ul>
+            <li>Multi-pass <strong>procedural 20×20 hex island</strong> (Perlin elevation, coasts, downhill rivers, 3-tier mountains).</li>
+            <li><strong>6-bit rotational bitmask auto-tiling</strong> for 14 road shapes + walls with <code>Default / Inside / Gate</code> cycling.</li>
+            <li>Categorized Paper UI palette (<code>TabMenu</code>) &amp; <code>UnityEvent</code> Farm/Field/Food loop foundation.</li>
+          </ul>
+        </div>
+
+        <div class="card blue">
+          <div class="tag lvp">ENT 4501 • LVP (Spring 2027)</div>
+          <h3 style="color:var(--blue);">Playable Survival City Builder</h3>
+          <ul>
+            <li><strong>Phase 1 (Survival) + Core Phase 2 (Economy)</strong> on seeded 20×20–30×30 maps.</li>
+            <li>RTS camera, green/red ghost hover preview, building cost deduction, 10 LVP buildings, River/Forest adjacency bonuses.</li>
+            <li><strong>4-Season survival loop</strong> (Winter crop dormancy &amp; firewood pressure) + Win/Loss states &amp; playtesting.</li>
+          </ul>
+        </div>
+
+        <div class="card gold">
+          <div class="tag nsv">Aspirational • North Star Vision</div>
+          <h3>Full 3-Phase Geopolitical Realm</h3>
+          <ul>
+            <li>Expands beyond ENT 4501 into <strong>Phase 3 (Sovereign Nation)</strong>.</li>
+            <li>Border Outposts, Watchtower fog of war, navigable river &amp; land Trade Caravans.</li>
+            <li>AI rival nations, border friction, elevation-based tactical combat, and castle sieges.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Target Audience: Strategy &amp; survival city-builder players who value crisp spatial trade-offs</span>
+      <span>Slide 2 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-title="Research & Design Decisions">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">02 • Research Grounding</div>
+        <h2>Research, Precedents &amp; Design Decisions</h2>
+      </div>
+      <div class="time-badge">Slide 3 / 7 • 1:00</div>
+    </div>
+
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Technical Research (<code>technical-research</code>)</h3>
+          <ul>
+            <li><strong>Patel (2013), <em>Red Blob Games</em> [T1]:</strong> Guided pointy-top odd-row offset math (<code>evenRowOffsets</code>/<code>oddRowOffsets</code>) for 1-ring PoC bitmasking and cube coordinates for ENT 4501 multi-ring radii.</li>
+            <li><strong>Perlin (2002), <em>Improving Noise</em> [T4]:</strong> Explained why Perlin values cluster below 1.0, driving the <code>0.1</code> mountain gradient fix (commit <code>1d22f85</code>).</li>
+            <li><strong>Flick (2020), <em>Catlike Coding</em> [T2] &amp; Nystrom (2014) [T5]:</strong> Shaped decoupled <code>UnityEvent</code> HUD observers and identified underground filler collider optimization.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Precedent Research (<code>precedent-research</code>)</h3>
+          <ul>
+            <li><strong><em>Civilization VI</em> (Firaxis, 2016) [P1]:</strong> Inspired Hub-and-Spoke hex adjacency (Farmstead + 6 Fields + 25% River bonus).</li>
+            <li><strong><em>Dorfromantik</em> (Toukana, 2022) [P2]:</strong> Validated low-poly 3D hex snapping and instant visual edge continuity.</li>
+            <li><strong><em>Banished</em> (2014) [P3] &amp; <em>Frostpunk</em> (2018) [P4]:</strong> Proved a solo-dev survival city builder thrives on seasonal scarcity and radial hubs alone—justifying cutting Phase 3 warfare from the ENT 4501 LVP.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Inspirational Research (<code>inspirational-research</code>)</h3>
+          <ul>
+            <li><strong><em>Foundation</em> [I1]:</strong> Warm medieval village tone and raw→refined chains on a crisp hex grid.</li>
+            <li><strong><em>Timberborn</em> [I2]:</strong> Hydrological design connecting flowing rivers directly to agricultural fertility.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Resource Research (<code>resource-research</code>)</h3>
+          <ul>
+            <li><strong>KayKit Medieval Hexagon Pack 1.0 EXTRA (CC0) [R1]:</strong> Public-domain modular 3D hex meshes for 13 river shapes, 14 road shapes, walls, mountains, and buildings.</li>
+            <li><strong>Humble Gift Paper UI System v1.1 [R2]:</strong> Tactile parchment panels &amp; tabs so solo effort stays focused on C# engineering.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Full annotated bibliography &amp; Zotero BibTeX: docs/02_research/research_bibliography.md</span>
+      <span>Slide 3 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-title="PoC Question & Demo">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">03 • Live / Recorded Demonstration</div>
+        <h2>PoC Technical Question &amp; Live Unity 6 Demo</h2>
+      </div>
+      <div class="time-badge">Slide 4 / 7 • 3:00</div>
+    </div>
+
+    <div class="content">
+      <div class="callout">
+        <strong>Question Tested:</strong> Can a single-developer Unity 6 (C# / URP) architecture procedurally generate multi-elevation 3D hex islands with coasts &amp; downhill rivers, auto-tile <strong>64 neighbor combinations</strong> via 6-bit rotation, and drive an event-based Hub-and-Spoke resource HUD?
+      </div>
+
+      <div class="grid-4">
+        <div class="card green">
+          <div class="tag poc">Demo Beat 1 • 0:45</div>
+          <h3 style="color:var(--green);">Procedural World</h3>
+          <p class="small">Use <code>HexMapGeneratorEditor</code> (<strong>Clear &amp; Regenerate Map</strong>) to show stepped elevation pillars, coasts, downhill rivers/lakes, and 3-tier mountains.</p>
+        </div>
+
+        <div class="card blue">
+          <div class="tag lvp">Demo Beat 2 • 0:45</div>
+          <h3 style="color:var(--blue);">14-Shape Road Auto-Tile</h3>
+          <p class="small">Select Road in <code>TabMenu</code>; click hexes to create straights, curves, Y/T, and 4–6 way junctions automatically while hiding underlying grass.</p>
+        </div>
+
+        <div class="card gold">
+          <div class="tag nsv">Demo Beat 3 • 0:45</div>
+          <h3>Wall Variant Cycling</h3>
+          <p class="small">Place connected walls flush on terrain, then click an existing wall hex to cycle <code>Default → Inside → Gate</code> geometry on the fly.</p>
+        </div>
+
+        <div class="card">
+          <div class="tag poc">Demo Beat 4 • 0:45</div>
+          <h3>Buildings &amp; HUD</h3>
+          <p class="small">Place Farm House (rotating windmill via <code>FarmHouseAnimation</code>) &amp; Field; verify UI click-blocking and <code>UnityEvent</code> Food HUD updates.</p>
+        </div>
+      </div>
+
+      <p class="small muted" style="text-align:center;">
+        Scene: <code>HexTileGame/Assets/Scenes/SampleScene.unity</code> • Controls: Left-Click Place/Cycle • Right-Click Cancel • Backup Demo Video ready if hardware fails
+      </p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Live Demonstration Window (3 minutes)</span>
+      <span>Slide 4 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-title="System & Implementation">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">04 • Engineering &amp; Architecture</div>
+        <h2>System Architecture &amp; 6-Bit Rotational Auto-Tiling</h2>
+      </div>
+      <div class="time-badge">Slide 5 / 7 • 1:30</div>
+    </div>
+
+    <div class="content">
+      <!-- Architecture Pipeline SVG -->
+      <svg viewBox="0 0 1100 185" width="100%" height="185" aria-label="HexTileGame Architecture Flow">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#e6b85c"/>
+          </marker>
+        </defs>
+        <g font-family="Segoe UI, sans-serif">
+          <rect x="10" y="25" width="215" height="135" rx="10" fill="#1f2b38" stroke="#58c98a" stroke-width="2"/>
+          <text x="117" y="52" text-anchor="middle" fill="#58c98a" font-size="14" font-weight="700">1. HexMapGenerator.cs</text>
+          <text x="24" y="78" fill="#eef2f6" font-size="12">• Pass 1: Perlin Elevation</text>
+          <text x="24" y="98" fill="#eef2f6" font-size="12">• Pass 2: Coast Detection</text>
+          <text x="24" y="118" fill="#eef2f6" font-size="12">• Pass 3: Momentum Rivers</text>
+          <text x="24" y="138" fill="#eef2f6" font-size="12">• Pass 4: Pillars + 3-Tier Mtn</text>
+
+          <line x1="225" y1="92" x2="275" y2="92" stroke="#e6b85c" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <rect x="280" y="25" width="235" height="135" rx="10" fill="#1f2b38" stroke="#5ea8f5" stroke-width="2"/>
+          <text x="397" y="52" text-anchor="middle" fill="#5ea8f5" font-size="14" font-weight="700">2. HexBuilder.cs + TabMenu</text>
+          <text x="294" y="78" fill="#eef2f6" font-size="12">• EventSystem UI Click Guard</text>
+          <text x="294" y="98" fill="#eef2f6" font-size="12">• Raycast → Grid.WorldToCell</text>
+          <text x="294" y="118" fill="#eef2f6" font-size="12">• 6-Bit Rotational Masking</text>
+          <text x="294" y="138" fill="#eef2f6" font-size="12">• Wall Variant Overrides</text>
+
+          <line x1="515" y1="92" x2="565" y2="92" stroke="#e6b85c" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <rect x="570" y="25" width="235" height="135" rx="10" fill="#1f2b38" stroke="#e6b85c" stroke-width="2"/>
+          <text x="687" y="52" text-anchor="middle" fill="#e6b85c" font-size="14" font-weight="700">3. Hub-and-Spoke Sim</text>
+          <text x="584" y="78" fill="#eef2f6" font-size="12">• Field.cs: Growth Timer</text>
+          <text x="584" y="98" fill="#eef2f6" font-size="12">• Farm.cs: Harvests List&lt;Field&gt;</text>
+          <text x="584" y="118" fill="#eef2f6" font-size="12">• Resource.cs / Food.cs</text>
+          <text x="584" y="138" fill="#eef2f6" font-size="12">• FarmHouseAnimation.cs</text>
+
+          <line x1="805" y1="92" x2="855" y2="92" stroke="#e6b85c" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <rect x="860" y="25" width="230" height="135" rx="10" fill="#1f2b38" stroke="#9fb0c3" stroke-width="2"/>
+          <text x="975" y="52" text-anchor="middle" fill="#eef2f6" font-size="14" font-weight="700">4. Decoupled Output</text>
+          <text x="874" y="78" fill="#eef2f6" font-size="12">• UnityEvent onResourceChanged</text>
+          <text x="874" y="98" fill="#eef2f6" font-size="12">• ResourceAmountText (TMP)</text>
+          <text x="874" y="118" fill="#eef2f6" font-size="12">• KayKit 3D URP Meshes</text>
+          <text x="874" y="138" fill="#eef2f6" font-size="12">• Paper UI Parchment HUD</text>
+        </g>
+      </svg>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Core Algorithm: 6-Bit Rotational Mask Compression</h3>
+          <p class="small">
+            Every hex has 6 neighbors → <code>2⁶ = 64</code> possible adjacency patterns. By computing a 6-bit mask and rotating right up to 6 times (<code>(firstBit &lt;&lt; 5) | (mask &gt;&gt; 1)</code>) in <strong>60° increments</strong>, one unified algorithm collapses 64 states into <strong>13 river prefabs</strong>, <strong>5 coast prefabs</strong>, <strong>14 road prefabs</strong>, and <strong>4 base wall shapes</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Iterative Engineering Evolution (8 Git Commits)</h3>
+          <ul>
+            <li><code>c020010</code> Flat 10×10 grid (<code>HexGridGenerator</code>) → replaced by 4-pass <code>HexMapGenerator</code> (<code>0f572a0</code>, <code>9789653</code>).</li>
+            <li><code>1d22f85</code> Fixed starved mountain peaks via a tight <code>0.1</code> Perlin band.</li>
+            <li><code>26f88ca</code> Removed wall <code>yOffset</code> float &amp; added Gate/Inside cycling.</li>
+            <li><code>28e3a49</code> Added <code>Farm</code>/<code>Field</code>/<code>Resource</code> + Paper UI HUD.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>13 C# scripts across Assets/Scripts/ &amp; Assets/Editor/ (Unity 6000.4.6f1, URP 17.4.0)</span>
+      <span>Slide 5 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-title="Evidence, Limits & Learning">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">05 • Testing &amp; Critical Reflection</div>
+        <h2>PoC Evidence, Audited Defects &amp; Lessons Learned</h2>
+      </div>
+      <div class="time-badge">Slide 6 / 7 • 1:30</div>
+    </div>
+
+    <div class="content">
+      <div class="grid-2">
+        <div class="card green">
+          <div class="tag poc">Verified Working (TC-01 – TC-07)</div>
+          <h3 style="color:var(--green);">What Worked</h3>
+          <ul>
+            <li><strong>Terrain &amp; Hydrology (TC-01–04):</strong> Perlin elevation pillars, coast orientation, downhill momentum rivers, 3-tier mountains, and Inspector regeneration all pass.</li>
+            <li><strong>Auto-Tiling Placement (TC-05–06):</strong> All 14 road shapes, grass mesh hiding, and wall <code>Default / Inside / Gate</code> cycling work cleanly on placement.</li>
+            <li><strong>UI Mediation (TC-07):</strong> <code>TabMenu</code> pages &amp; <code>EventSystem</code> click-blocking reliably prevent accidental placement behind HUD buttons.</li>
+          </ul>
+        </div>
+
+        <div class="card red">
+          <div class="tag warn">4 Concrete Defects Caught in Sprint 1 Audit</div>
+          <h3 style="color:var(--red);">What Failed / Needs Fixing Next</h3>
+          <ul>
+            <li><strong>Unwired Farm–Field Link (<code>HexBuilder.cs:229</code>):</strong> Runtime placement spawns Fields without checking adjacent <code>Farm</code>s or calling <code>AddField()</code>.</li>
+            <li><strong>Bulldoze NRE (<code>HexBuilder.cs:262</code>):</strong> Calls <code>GetComponent&lt;Building&gt;()</code> without a null check (fails on Roads/Walls) and checks <code>Farm</code> on the Field tile instead of neighbors.</li>
+            <li><strong>Init Order (<code>Resource.cs:16–17</code>):</strong> Fires <code>onResourceChanged</code> before resetting <code>amount = 0</code>.</li>
+            <li><strong>Static Seed &amp; Fillers:</strong> Hardcoded <code>+1000</code> Perlin offset; filler pillars retain physics colliders.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Key Engineering Lessons Learned</h3>
+        <div class="grid-3">
+          <p class="small"><strong>1. Test Negative Paths:</strong> Auditing deletion across non-building tiles (Roads/Walls) caught a hidden runtime crash before expansion.</p>
+          <p class="small"><strong>2. Eliminate Duplicated Math:</strong> Extracting shared <code>HexGridMath</code> before adding 10 LVP buildings prevents offset drift.</p>
+          <p class="small"><strong>3. Honest Scope Compression:</strong> Cutting Phase 3 geopolitics into the NSV turns ENT 4501 into an achievable, high-polish game.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Full 10-case protocol: docs/04_production/01_PoC_Implementation_and_Testing.md • Sprint 1: 02_Agile_Sprint_1.md</span>
+      <span>Slide 6 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide" data-title="From PoC to ENT 4501 LVP">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">06 • Next-Stage Roadmap</div>
+        <h2>From MTEC 3501 PoC to ENT 4501 LVP</h2>
+      </div>
+      <div class="time-badge">Slide 7 / 7 • 1:30</div>
+    </div>
+
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>ENT 4501 Milestone (Provisional)</th>
+            <th>Window</th>
+            <th>Core Deliverables</th>
+            <th>Completion Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>M1: PoC Fixes &amp; Core UX</strong></td>
+            <td>Jan 25 – Feb 15</td>
+            <td>Fix all 4 PoC defects, shared <code>HexGridMath</code>, seeded maps, RTS camera, green/red <code>Hex_Preview</code></td>
+            <td>Zero NREs on bulldoze; Field auto-links to Farm; repeatable seed</td>
+          </tr>
+          <tr>
+            <td><strong>M2: Core Survival Economy</strong></td>
+            <td>Feb 16 – Mar 15</td>
+            <td><code>BuildingDefinition</code> ScriptableObjects, cost deduction, 10 LVP buildings, River/Forest/Well hubs</td>
+            <td>Costs enforced; +25% river yield &amp; 1-hex Well aura verified</td>
+          </tr>
+          <tr>
+            <td><strong>M3: Seasonal Survival Loop</strong></td>
+            <td>Mar 16 – Apr 5</td>
+            <td>4-season cycle (Winter dormancy + Firewood drain), HUD rates, Win (Year 4) / Loss (0 Pop)</td>
+            <td>5+ external playtesters complete 10–15 min sessions unassisted</td>
+          </tr>
+          <tr>
+            <td><strong>M4: Polish &amp; Operator Guide</strong></td>
+            <td>Apr 6 – Apr 26</td>
+            <td>Balance tuning from playtests, CC0 audio/SFX, standalone Windows build, Quick-Start Guide</td>
+            <td>External tester launches build &amp; survives Year 1 via Guide at ≥60 FPS</td>
+          </tr>
+          <tr>
+            <td><strong>M5: Final ENT 4501 Jury</strong></td>
+            <td>Apr 27 – May 13</td>
+            <td>Timed rehearsal, frozen build &amp; repo, offline backup demo video</td>
+            <td>Timed rehearsal &lt;10 min; live + backup LVP demonstration ready</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="card blue">
+          <h3 style="color:var(--blue);">Remaining Skills to Develop</h3>
+          <p class="small">Data-driven <code>ScriptableObject</code> design, axial/cube multi-ring queries, Unity New Input System RTS camera controls, and iterative economic playtest balancing.</p>
+        </div>
+        <div class="card gold">
+          <h3>Thank You — Questions &amp; Discussion</h3>
+          <p class="small">
+            Repo: <a href="https://github.com/equigs8/MTEC3501-equigs8-2026F" target="_blank">github.com/equigs8/MTEC3501-equigs8-2026F</a><br/>
+            PoC Code: <a href="https://github.com/equigs8/HexTileGame" target="_blank">github.com/equigs8/HexTileGame</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ENT 4501 LVP Design Doc: docs/03_design/03_ENT4501_LVP_Design_Document.md</span>
+      <span>Slide 7 / 7</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="controls">
+  <button id="prevBtn" type="button">← Prev</button>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <span id="counter">1 / 7</span>
+  <button id="nextBtn" type="button">Next →</button>
+  <button id="printBtn" type="button" title="Print or Save as PDF">Print / PDF</button>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    const progressBar = document.getElementById("progressBar");
+    let current = 0;
+
+    function show(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      counter.textContent = (current + 1) + " / " + slides.length;
+      progressBar.style.width = (((current + 1) / slides.length) * 100) + "%";
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => show(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => show(current + 1));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+        e.preventDefault();
+        show(current + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        show(current - 1);
+      } else if (e.key === "Home") {
+        show(0);
+      } else if (e.key === "End") {
+        show(slides.length - 1);
+      }
+    });
+
+    show(0);
+  })();
+</script>
+</body>
+</html>

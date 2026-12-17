@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <text x="600" y="38" fill="#f8fafc" font-size="22" font-weight="700" text-anchor="middle">MTEC 3501 — Ethan Quigley — Culmination Project Mind Map (Activity 03a)</text>
+  <text x="600" y="60" fill="#94a3b8" font-size="13" text-anchor="middle">Expanded Possibility Space • 12-Card Brainstorming Deck Applied • Nothing Deleted</text>
+
+  <!-- Connectors -->
+  <g stroke-width="3" fill="none" opacity="0.85">
+    <path d="M 520 345 C 420 260, 340 190, 260 155" stroke="#38bdf8"/>
+    <path d="M 680 345 C 780 260, 860 190, 940 155" stroke="#34d399"/>
+    <path d="M 495 390 C 390 390, 320 390, 250 390" stroke="#a78bfa"/>
+    <path d="M 705 390 C 810 390, 880 390, 950 390" stroke="#fbbf24"/>
+    <path d="M 525 435 C 430 525, 340 595, 265 625" stroke="#fb7185"/>
+    <path d="M 675 435 C 770 525, 860 595, 935 625" stroke="#f97316"/>
+  </g>
+
+  <!-- Center Hexagon Node -->
+  <g filter="url(#shadow)">
+    <polygon points="600,305 695,348 695,432 600,475 505,432 505,348" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
+    <text x="600" y="376" fill="#ffffff" font-size="22" font-weight="700" text-anchor="middle">HexTileGame</text>
+    <text x="600" y="400" fill="#dbeafe" font-size="13" text-anchor="middle">3D Medieval Hex-Grid</text>
+    <text x="600" y="418" fill="#dbeafe" font-size="13" text-anchor="middle">City Builder &amp; Survival</text>
+  </g>
+
+  <!-- Branch 1: What Is It? (Top Left) -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="88" width="335" height="162" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+    <text x="53" y="114" fill="#38bdf8" font-size="16" font-weight="700">1. What Is It? (Core Identity)</text>
+    <text x="53" y="138" fill="#e2e8f0" font-size="13">• Open-map 3D hex strategy (Unity 6 / C# / URP)</text>
+    <text x="53" y="159" fill="#e2e8f0" font-size="13">• Hub-and-Spoke 6-neighbor adjacency model</text>
+    <text x="53" y="180" fill="#e2e8f0" font-size="13">• Auto-connecting 14-shape roads &amp; wall gates</text>
+    <text x="53" y="201" fill="#e2e8f0" font-size="13">• Seasonal survival logistics (Food, Water, Wood)</text>
+    <text x="53" y="226" fill="#7dd3fc" font-size="12" font-style="italic">Card [YES, AND]: River +25% Farm fertility bonus</text>
+  </g>
+
+  <!-- Branch 2: People & Experience (Top Right) -->
+  <g filter="url(#shadow)">
+    <rect x="830" y="88" width="335" height="162" rx="12" fill="#0d2e26" stroke="#34d399" stroke-width="2"/>
+    <text x="848" y="114" fill="#34d399" font-size="16" font-weight="700">2. People &amp; Player Experience</text>
+    <text x="848" y="138" fill="#e2e8f0" font-size="13">• Tactile miniature tabletop diorama feel</text>
+    <text x="848" y="159" fill="#e2e8f0" font-size="13">• Parchment TabMenu palette &amp; instant snapping</text>
+    <text x="848" y="180" fill="#e2e8f0" font-size="13">• Diegetic feedback (rotating windmills, crops)</text>
+    <text x="848" y="201" fill="#e2e8f0" font-size="13">• Cozy legibility meets Banished winter tension</text>
+    <text x="848" y="226" fill="#6ee7b7" font-size="12" font-style="italic">Card [SWAP MEDIUM]: Handcrafted wood board game</text>
+  </g>
+
+  <!-- Branch 3: Technology & Media (Middle Left) -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="295" width="335" height="190" rx="12" fill="#231b3d" stroke="#a78bfa" stroke-width="2"/>
+    <text x="53" y="321" fill="#a78bfa" font-size="16" font-weight="700">3. Technology &amp; Systems</text>
+    <text x="53" y="345" fill="#e2e8f0" font-size="13">• 4-Pass Perlin elevation, coasts &amp; downhill rivers</text>
+    <text x="53" y="366" fill="#e2e8f0" font-size="13">• 6-bit rotational bitmask (64 → 13-14 prefabs)</text>
+    <text x="53" y="387" fill="#e2e8f0" font-size="13">• Unity Grid pointy-top odd-row offset coords</text>
+    <text x="53" y="408" fill="#e2e8f0" font-size="13">• Decoupled UnityEvent Resource HUD observer</text>
+    <text x="53" y="429" fill="#e2e8f0" font-size="13">• CC0 KayKit 3D pack + Humble Gift Paper UI</text>
+    <text x="53" y="454" fill="#c4b5fd" font-size="12" font-style="italic">Card [REMOVE TECH]: Paper hex-card balance test</text>
+    <text x="53" y="472" fill="#c4b5fd" font-size="12" font-style="italic">Card [BREAK IT]: Raycast pillars &amp; Bulldoze NRE</text>
+  </g>
+
+  <!-- Branch 4: Geography & Directed Expansions (Middle Right) -->
+  <g filter="url(#shadow)">
+    <rect x="830" y="295" width="335" height="190" rx="12" fill="#33260f" stroke="#fbbf24" stroke-width="2"/>
+    <text x="848" y="321" fill="#fbbf24" font-size="16" font-weight="700">4. Directed Card Expansions</text>
+    <text x="848" y="345" fill="#e2e8f0" font-size="13">• [WHAT IF]: Frozen winter river ice-roads</text>
+    <text x="848" y="366" fill="#e2e8f0" font-size="13">• [WHAT IF NOT]: Zero combat — pure survival</text>
+    <text x="848" y="387" fill="#e2e8f0" font-size="13">• [INVERT IT]: Over-expansion = winter fragility</text>
+    <text x="848" y="408" fill="#e2e8f0" font-size="13">• [JUXTAPOSE "Erosion"]: Depleted hexes scar map</text>
+    <text x="848" y="429" fill="#e2e8f0" font-size="13">• [EXTREME IT]: Tight 10-min 20×20 winter blitz</text>
+    <text x="848" y="454" fill="#fde68a" font-size="12" font-style="italic">Card [CHANGE CONTEXT]: Tabletop RPG map maker</text>
+    <text x="848" y="472" fill="#fde68a" font-size="12" font-style="italic">Card [CHANGE AUDIENCE]: Sandbox vs Survival mode</text>
+  </g>
+
+  <!-- Branch 5: Scope Ladder (Bottom Left) -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="530" width="375" height="185" rx="12" fill="#361422" stroke="#fb7185" stroke-width="2"/>
+    <text x="53" y="556" fill="#fb7185" font-size="16" font-weight="700">5. Three-Tier Scope Evolution</text>
+    <text x="53" y="582" fill="#f8fafc" font-size="13" font-weight="600">PoC (MTEC 3501 — Current):</text>
+    <text x="53" y="600" fill="#e2e8f0" font-size="12.5">4-pass terrain, 6-bit road/wall tiling, TabMenu, Farm/Field HUD</text>
+    <text x="53" y="625" fill="#f8fafc" font-size="13" font-weight="600">LVP (ENT 4501 — Spring 2027):</text>
+    <text x="53" y="643" fill="#e2e8f0" font-size="12.5">Phase 1 Survival + Core Phase 2 Chains + 4 Seasons + Win/Loss</text>
+    <text x="53" y="668" fill="#f8fafc" font-size="13" font-weight="600">NSV (Post-Degree Aspirational):</text>
+    <text x="53" y="686" fill="#e2e8f0" font-size="12.5">Phase 3: Outposts, Fog of War, Caravans, AI Nations &amp; Sieges</text>
+  </g>
+
+  <!-- Branch 6: REQUIRED Questions / Unknowns (Bottom Right) -->
+  <g filter="url(#shadow)">
+    <rect x="760" y="520" width="405" height="205" rx="12" fill="#3a1c0c" stroke="#f97316" stroke-width="3"/>
+    <text x="778" y="546" fill="#fb923c" font-size="16" font-weight="700">6. Questions / Unknowns (Required Branch)</text>
+    <text x="778" y="572" fill="#ffedd5" font-size="12.5">? How to show Hub-and-Spoke rules via ghost hover preview?</text>
+    <text x="778" y="593" fill="#ffedd5" font-size="12.5">? Offset vs. Cube coordinates for 2–3 hex radius auras?</text>
+    <text x="778" y="614" fill="#ffedd5" font-size="12.5">? Do underground filler colliders hurt 30×30 FPS/raycasts?</text>
+    <text x="778" y="635" fill="#ffedd5" font-size="12.5">? How to prevent Bulldoze NREs across Roads, Walls, Fields?</text>
+    <text x="778" y="656" fill="#ffedd5" font-size="12.5">? What Winter food/firewood rate creates fair 10-min drama?</text>
+    <text x="778" y="677" fill="#ffedd5" font-size="12.5">? Can survival logistics carry emotional arc without combat?</text>
+    <text x="778" y="704" fill="#fdba74" font-size="12" font-style="italic">→ Directly feeds Weeks 4–6 Research &amp; Miracle Questions</text>
+  </g>
+</svg>
